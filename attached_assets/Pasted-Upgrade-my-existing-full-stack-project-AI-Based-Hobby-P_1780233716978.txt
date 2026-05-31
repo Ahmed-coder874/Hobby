@@ -1,0 +1,104 @@
+Upgrade my existing full-stack project “AI-Based Hobby Planner & Skill Tracker” into a production-level top-tier ISE final year project.
+
+The system already has:
+- React frontend
+- Express backend
+- Database (PostgreSQL or SQLite)
+- Authentication system
+- Hobby tracking + progress system
+- Analytics dashboard
+
+NOW UPGRADE IT WITH THE FOLLOWING FEATURES WITHOUT BREAKING EXISTING FUNCTIONALITY:
+
+--------------------------------------------------
+⭐ 1. STREAK SYSTEM (IMPORTANT)
+--------------------------------------------------
+- Track daily user activity streak
+- Increase streak if user logs progress daily
+- Reset streak if user misses a day
+- Show:
+  - Current streak 🔥
+  - Longest streak
+- Display streak badge on dashboard
+
+--------------------------------------------------
+⭐ 2. PREMIUM UI/UX IMPROVEMENT
+--------------------------------------------------
+- Make UI modern SaaS-style dashboard
+- Add dark mode toggle
+- Use Google Font (Inter or Poppins)
+- Add card-based layout
+- Add smooth hover animations
+- Improve spacing and alignment
+- Make dashboard look like a real product (Not college UI)
+
+--------------------------------------------------
+⭐ 3. INSIGHT ENGINE (DATA-DRIVEN ANALYTICS)
+--------------------------------------------------
+Add a system that generates insights like:
+- Most productive hobby
+- Least active hobby
+- Best performing days of week
+- Suggested improvement areas
+
+These should be computed from user progress data.
+
+--------------------------------------------------
+⭐ 4. HOBBY SCORING SYSTEM
+--------------------------------------------------
+- Each hobby gets a score (0–100)
+- Based on:
+  - total hours
+  - consistency
+  - streak contribution
+- Display score with progress bar
+
+--------------------------------------------------
+⭐ 5. PDF REPORT EXPORT
+--------------------------------------------------
+Add button: "Download Progress Report"
+
+Generate PDF containing:
+- User details
+- Hobby list
+- Total hours
+- Streak info
+- Weekly progress summary
+- Insight engine output
+
+Use a library like jsPDF or pdfkit.
+
+--------------------------------------------------
+⭐ 6. ENHANCED DASHBOARD
+--------------------------------------------------
+Dashboard must include:
+- Total stats cards
+- Streak widget
+- Hobby score cards
+- Weekly chart
+- Insight section
+- Download report button
+
+--------------------------------------------------
+⭐ 7. CODE QUALITY REQUIREMENTS
+--------------------------------------------------
+- Do NOT break existing APIs
+- Keep backend modular
+- Use clean folder structure:
+  /client (React)
+  /server (Express)
+- Ensure all features work end-to-end
+
+--------------------------------------------------
+⭐ 8. BONUS (IF POSSIBLE)
+--------------------------------------------------
+Add a “Hobby Coach” section:
+- Simple rule-based chatbot
+- Suggests improvement tips based on user data
+
+--------------------------------------------------
+IMPORTANT:
+- Ensure full working application
+- No pseudo code
+- No broken routes
+- Keep system stable and production ready

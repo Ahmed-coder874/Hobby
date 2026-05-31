@@ -71,6 +71,7 @@ export const GetHobbiesResponseItem = zod.object({
   "category": zod.string(),
   "description": zod.string().nullish(),
   "totalHours": zod.number(),
+  "score": zod.number().describe('Skill score 0-100 based on hours and consistency'),
   "createdAt": zod.string()
 })
 export const GetHobbiesResponse = zod.array(GetHobbiesResponseItem)
@@ -157,8 +158,22 @@ export const GetAnalyticsSummaryResponse = zod.object({
   "totalHours": zod.number(),
   "totalTasks": zod.number(),
   "streakDays": zod.number(),
+  "longestStreak": zod.number(),
   "mostActiveHobby": zod.string().nullish()
 })
+
+
+/**
+ * @summary Data-driven insights from progress history
+ */
+export const GetInsightsResponseItem = zod.object({
+  "type": zod.string().describe('Category: productivity | consistency | improvement | achievement'),
+  "title": zod.string(),
+  "description": zod.string(),
+  "value": zod.string(),
+  "trend": zod.string().describe('up | down | neutral')
+})
+export const GetInsightsResponse = zod.array(GetInsightsResponseItem)
 
 
 /**
@@ -171,5 +186,17 @@ export const GetRecommendationsResponseItem = zod.object({
   "matchScore": zod.number()
 })
 export const GetRecommendationsResponse = zod.array(GetRecommendationsResponseItem)
+
+
+/**
+ * @summary Get rule-based coaching tips
+ */
+export const GetCoachTipsResponseItem = zod.object({
+  "tip": zod.string(),
+  "category": zod.string(),
+  "urgency": zod.string().describe('high | medium | low'),
+  "hobbyName": zod.string().nullish()
+})
+export const GetCoachTipsResponse = zod.array(GetCoachTipsResponseItem)
 
 

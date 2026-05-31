@@ -11,6 +11,7 @@ export interface AnalyticsSummary {
   totalHours: number;
   totalTasks: number;
   streakDays: number;
+  longestStreak: number;
   /** @nullable */
   mostActiveHobby?: string | null;
 }

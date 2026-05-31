@@ -5,6 +5,7 @@ import hobbiesRouter from "./hobbies";
 import progressRouter from "./progress";
 import analyticsRouter from "./analytics";
 import recommendationsRouter from "./recommendations";
+import coachRouter from "./coach";
 
 const router: IRouter = Router();
 
@@ -14,5 +15,6 @@ router.use(hobbiesRouter);
 router.use(progressRouter);
 router.use(analyticsRouter);
 router.use(recommendationsRouter);
+router.use(coachRouter);
 
 export default router;

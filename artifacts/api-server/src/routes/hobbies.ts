@@ -17,6 +17,12 @@ function requireAuth(
   return userId;
 }
 
+function computeScore(totalHours: number, uniqueDays: number): number {
+  const hoursScore = Math.min(50, totalHours * 5);
+  const consistencyScore = Math.min(50, uniqueDays * 2);
+  return Math.min(100, Math.round(hoursScore + consistencyScore));
+}
+
 router.get("/hobbies", async (req, res): Promise<void> => {
   const userId = requireAuth(req, res);
   if (!userId) return;
@@ -30,6 +36,7 @@ router.get("/hobbies", async (req, res): Promise<void> => {
       description: hobbiesTable.description,
       createdAt: hobbiesTable.createdAt,
       totalHours: sql<number>`COALESCE(SUM(${progressEntriesTable.hoursSpent}), 0)`,
+      uniqueDays: sql<number>`COUNT(DISTINCT ${progressEntriesTable.date})`,
     })
     .from(hobbiesTable)
     .leftJoin(
@@ -52,9 +59,14 @@ router.get("/hobbies", async (req, res): Promise<void> => {
 
   res.json(
     rows.map((r) => ({
-      ...r,
+      id: r.id,
+      userId: r.userId,
+      name: r.name,
+      category: r.category,
+      description: r.description,
       createdAt: r.createdAt.toISOString(),
       totalHours: Number(r.totalHours),
+      score: computeScore(Number(r.totalHours), Number(r.uniqueDays)),
     }))
   );
 });
@@ -82,9 +94,14 @@ router.post("/hobbies", async (req, res): Promise<void> => {
   }
 
   res.status(201).json({
-    ...hobby,
+    id: hobby.id,
+    userId: hobby.userId,
+    name: hobby.name,
+    category: hobby.category,
+    description: hobby.description,
     createdAt: hobby.createdAt.toISOString(),
     totalHours: 0,
+    score: 0,
   });
 });
 

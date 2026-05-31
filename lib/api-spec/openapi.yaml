@@ -19,6 +19,8 @@ tags:
     description: Analytics and charts
   - name: recommendations
     description: AI-like hobby recommendations
+  - name: coach
+    description: Hobby coach tips
 paths:
   /healthz:
     get:
@@ -229,6 +231,21 @@ paths:
               schema:
                 $ref: "#/components/schemas/AnalyticsSummary"
 
+  /analytics/insights:
+    get:
+      operationId: getInsights
+      tags: [analytics]
+      summary: Data-driven insights from progress history
+      responses:
+        "200":
+          description: Insight list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Insight"
+
   /recommendations:
     get:
       operationId: getRecommendations
@@ -243,6 +260,21 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Recommendation"
+
+  /coach/tips:
+    get:
+      operationId: getCoachTips
+      tags: [coach]
+      summary: Get rule-based coaching tips
+      responses:
+        "200":
+          description: Coaching tips
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CoachTip"
 
 components:
   schemas:
@@ -326,6 +358,9 @@ components:
           type: ["string", "null"]
         totalHours:
           type: number
+        score:
+          type: integer
+          description: Skill score 0-100 based on hours and consistency
         createdAt:
           type: string
       required:
@@ -334,6 +369,7 @@ components:
         - name
         - category
         - totalHours
+        - score
         - createdAt
 
     ProgressInput:
@@ -425,6 +461,8 @@ components:
           type: integer
         streakDays:
           type: integer
+        longestStreak:
+          type: integer
         mostActiveHobby:
           type: ["string", "null"]
       required:
@@ -432,6 +470,29 @@ components:
         - totalHours
         - totalTasks
         - streakDays
+        - longestStreak
+
+    Insight:
+      type: object
+      properties:
+        type:
+          type: string
+          description: "Category: productivity | consistency | improvement | achievement"
+        title:
+          type: string
+        description:
+          type: string
+        value:
+          type: string
+        trend:
+          type: string
+          description: "up | down | neutral"
+      required:
+        - type
+        - title
+        - description
+        - value
+        - trend
 
     Recommendation:
       type: object
@@ -449,3 +510,20 @@ components:
         - category
         - reason
         - matchScore
+
+    CoachTip:
+      type: object
+      properties:
+        tip:
+          type: string
+        category:
+          type: string
+        urgency:
+          type: string
+          description: "high | medium | low"
+        hobbyName:
+          type: ["string", "null"]
+      required:
+        - tip
+        - category
+        - urgency

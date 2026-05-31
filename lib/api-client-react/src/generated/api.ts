@@ -23,10 +23,12 @@ import type {
   AnalyticsSummary,
   AuthInput,
   AuthResponse,
+  CoachTip,
   DistributionDataPoint,
   HealthStatus,
   Hobby,
   HobbyInput,
+  Insight,
   MessageResponse,
   ProgressEntry,
   ProgressInput,
@@ -1010,6 +1012,83 @@ export function useGetAnalyticsSummary<TData = Awaited<ReturnType<typeof getAnal
 
 
 
+export const getGetInsightsUrl = () => {
+
+
+
+
+  return `/api/analytics/insights`
+}
+
+/**
+ * @summary Data-driven insights from progress history
+ */
+export const getInsights = async ( options?: RequestInit): Promise<Insight[]> => {
+
+  return customFetch<Insight[]>(getGetInsightsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetInsightsQueryKey = () => {
+    return [
+    `/api/analytics/insights`
+    ] as const;
+    }
+
+
+export const getGetInsightsQueryOptions = <TData = Awaited<ReturnType<typeof getInsights>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getInsights>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetInsightsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getInsights>>> = ({ signal }) => getInsights({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getInsights>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetInsightsQueryResult = NonNullable<Awaited<ReturnType<typeof getInsights>>>
+export type GetInsightsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Data-driven insights from progress history
+ */
+
+export function useGetInsights<TData = Awaited<ReturnType<typeof getInsights>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getInsights>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetInsightsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
 export const getGetRecommendationsUrl = () => {
 
 
@@ -1075,6 +1154,83 @@ export function useGetRecommendations<TData = Awaited<ReturnType<typeof getRecom
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetRecommendationsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetCoachTipsUrl = () => {
+
+
+
+
+  return `/api/coach/tips`
+}
+
+/**
+ * @summary Get rule-based coaching tips
+ */
+export const getCoachTips = async ( options?: RequestInit): Promise<CoachTip[]> => {
+
+  return customFetch<CoachTip[]>(getGetCoachTipsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCoachTipsQueryKey = () => {
+    return [
+    `/api/coach/tips`
+    ] as const;
+    }
+
+
+export const getGetCoachTipsQueryOptions = <TData = Awaited<ReturnType<typeof getCoachTips>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCoachTips>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCoachTipsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCoachTips>>> = ({ signal }) => getCoachTips({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCoachTips>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetCoachTipsQueryResult = NonNullable<Awaited<ReturnType<typeof getCoachTips>>>
+export type GetCoachTipsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get rule-based coaching tips
+ */
+
+export function useGetCoachTips<TData = Awaited<ReturnType<typeof getCoachTips>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCoachTips>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetCoachTipsQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

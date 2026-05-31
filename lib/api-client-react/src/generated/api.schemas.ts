@@ -44,6 +44,8 @@ export interface Hobby {
   /** @nullable */
   description?: string | null;
   totalHours: number;
+  /** Skill score 0-100 based on hours and consistency */
+  score: number;
   createdAt: string;
 }
 
@@ -86,8 +88,19 @@ export interface AnalyticsSummary {
   totalHours: number;
   totalTasks: number;
   streakDays: number;
+  longestStreak: number;
   /** @nullable */
   mostActiveHobby?: string | null;
+}
+
+export interface Insight {
+  /** Category: productivity | consistency | improvement | achievement */
+  type: string;
+  title: string;
+  description: string;
+  value: string;
+  /** up | down | neutral */
+  trend: string;
 }
 
 export interface Recommendation {
@@ -95,5 +108,14 @@ export interface Recommendation {
   category: string;
   reason: string;
   matchScore: number;
+}
+
+export interface CoachTip {
+  tip: string;
+  category: string;
+  /** high | medium | low */
+  urgency: string;
+  /** @nullable */
+  hobbyName?: string | null;
 }
 

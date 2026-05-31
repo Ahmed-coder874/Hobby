@@ -14,5 +14,7 @@ export interface Hobby {
   /** @nullable */
   description?: string | null;
   totalHours: number;
+  /** Skill score 0-100 based on hours and consistency */
+  score: number;
   createdAt: string;
 }

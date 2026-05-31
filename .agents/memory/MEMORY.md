@@ -1,0 +1,3 @@
+- [Dark mode toggle](dark-mode.md) — `.dark` class on `<html>` via ThemeProvider in use-theme.tsx; variables already defined in index.css
+- [Hobby score formula](hobby-scoring.md) — `min(50, hours*5) + min(50, uniqueDays*2)` computed server-side in hobbies.ts
+- [Streak SQL pattern](streak-sql.md) — recursive CTE for current streak; window function for longest streak; Postgres only
