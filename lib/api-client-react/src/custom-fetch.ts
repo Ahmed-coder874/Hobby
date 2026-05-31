@@ -17,6 +17,15 @@ const DEFAULT_JSON_ACCEPT = "application/json, application/problem+json";
 
 let _baseUrl: string | null = null;
 let _authTokenGetter: AuthTokenGetter | null = null;
+let _defaultFetchOptions: RequestInit = {};
+
+/**
+ * Set default options merged into every fetch request.
+ * Use this to set `credentials: "include"` for session-cookie auth.
+ */
+export function setDefaultFetchOptions(options: RequestInit): void {
+  _defaultFetchOptions = options;
+}
 
 /**
  * Set a base URL that is prepended to every relative request URL
@@ -360,7 +369,7 @@ export async function customFetch<T = unknown>(
 
   const requestInfo = { method, url: resolveUrl(input) };
 
-  const response = await fetch(input, { ...init, method, headers });
+  const response = await fetch(input, { ..._defaultFetchOptions, ...init, method, headers });
 
   if (!response.ok) {
     const errorData = await parseErrorBody(response, method);

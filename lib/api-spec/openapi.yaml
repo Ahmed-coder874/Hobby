@@ -1,22 +1,30 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AI-Based Hobby Planner & Skill Tracker API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: hobbies
+    description: Hobby management
+  - name: progress
+    description: Progress tracking
+  - name: analytics
+    description: Analytics and charts
+  - name: recommendations
+    description: AI-like hobby recommendations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +32,218 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/signup:
+    post:
+      operationId: signup
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthInput"
+      responses:
+        "201":
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Invalid input or user already exists
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthInput"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Invalid credentials
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout current user
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current authenticated user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Not authenticated
+
+  /hobbies:
+    get:
+      operationId: getHobbies
+      tags: [hobbies]
+      summary: List hobbies for the current user
+      responses:
+        "200":
+          description: List of hobbies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Hobby"
+    post:
+      operationId: addHobby
+      tags: [hobbies]
+      summary: Add a new hobby
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HobbyInput"
+      responses:
+        "201":
+          description: Hobby created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Hobby"
+
+  /hobbies/{id}:
+    delete:
+      operationId: deleteHobby
+      tags: [hobbies]
+      summary: Delete a hobby
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Hobby deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /progress:
+    get:
+      operationId: getProgress
+      tags: [progress]
+      summary: Get progress entries for the current user
+      responses:
+        "200":
+          description: Progress entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProgressEntry"
+    post:
+      operationId: addProgress
+      tags: [progress]
+      summary: Log a progress entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProgressInput"
+      responses:
+        "201":
+          description: Progress logged
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProgressEntry"
+
+  /analytics/weekly:
+    get:
+      operationId: getWeeklyAnalytics
+      tags: [analytics]
+      summary: Weekly progress data for charts
+      responses:
+        "200":
+          description: Weekly analytics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WeeklyDataPoint"
+
+  /analytics/distribution:
+    get:
+      operationId: getDistributionAnalytics
+      tags: [analytics]
+      summary: Time distribution per hobby
+      responses:
+        "200":
+          description: Distribution data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DistributionDataPoint"
+
+  /analytics/summary:
+    get:
+      operationId: getAnalyticsSummary
+      tags: [analytics]
+      summary: Summary stats for dashboard
+      responses:
+        "200":
+          description: Summary stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyticsSummary"
+
+  /recommendations:
+    get:
+      operationId: getRecommendations
+      tags: [recommendations]
+      summary: Get hobby recommendations based on user's current hobbies
+      responses:
+        "200":
+          description: Recommended hobbies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Recommendation"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +254,198 @@ components:
       required:
         - status
 
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+
+    AuthInput:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required:
+        - email
+        - password
+
+    AuthResponse:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        message:
+          type: string
+      required:
+        - user
+        - message
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - email
+        - createdAt
+
+    HobbyInput:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        description:
+          type: ["string", "null"]
+      required:
+        - name
+        - category
+
+    Hobby:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+        description:
+          type: ["string", "null"]
+        totalHours:
+          type: number
+        createdAt:
+          type: string
+      required:
+        - id
+        - userId
+        - name
+        - category
+        - totalHours
+        - createdAt
+
+    ProgressInput:
+      type: object
+      properties:
+        hobbyId:
+          type: integer
+        hoursSpent:
+          type: number
+        tasksCompleted:
+          type: integer
+        notes:
+          type: ["string", "null"]
+        date:
+          type: string
+      required:
+        - hobbyId
+        - hoursSpent
+        - tasksCompleted
+        - date
+
+    ProgressEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        hobbyId:
+          type: integer
+        hobbyName:
+          type: string
+        hoursSpent:
+          type: number
+        tasksCompleted:
+          type: integer
+        notes:
+          type: ["string", "null"]
+        date:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - userId
+        - hobbyId
+        - hobbyName
+        - hoursSpent
+        - tasksCompleted
+        - date
+        - createdAt
+
+    WeeklyDataPoint:
+      type: object
+      properties:
+        date:
+          type: string
+        hours:
+          type: number
+        tasks:
+          type: integer
+      required:
+        - date
+        - hours
+        - tasks
+
+    DistributionDataPoint:
+      type: object
+      properties:
+        hobbyName:
+          type: string
+        totalHours:
+          type: number
+        percentage:
+          type: number
+      required:
+        - hobbyName
+        - totalHours
+        - percentage
+
+    AnalyticsSummary:
+      type: object
+      properties:
+        totalHobbies:
+          type: integer
+        totalHours:
+          type: number
+        totalTasks:
+          type: integer
+        streakDays:
+          type: integer
+        mostActiveHobby:
+          type: ["string", "null"]
+      required:
+        - totalHobbies
+        - totalHours
+        - totalTasks
+        - streakDays
+
+    Recommendation:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        reason:
+          type: string
+        matchScore:
+          type: integer
+      required:
+        - name
+        - category
+        - reason
+        - matchScore
